@@ -1,4 +1,6 @@
 from fastapi import FastAPI
+from app.routers import auth
+
 from sqlalchemy import text
 
 from app.database import engine, Base
@@ -9,6 +11,8 @@ app = FastAPI(
     description="AI Enabled Online Classroom Backend",
     version="1.0.0"
 )
+app.include_router(auth.router)
+
 Base.metadata.create_all(bind=engine)
 
 @app.get("/")

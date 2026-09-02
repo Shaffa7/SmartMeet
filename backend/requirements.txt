@@ -4,3 +4,7 @@ sqlalchemy
 pymysql
 python-dotenv
 pydantic
+python-jose[cryptography]
+passlib
+bcrypt==4.0.1
+python-multipart
