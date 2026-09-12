@@ -7,3 +7,5 @@ env/
 *.log
 .vscode/
 .idea/
+recordings/*.webm
+recordings/*.mp4
