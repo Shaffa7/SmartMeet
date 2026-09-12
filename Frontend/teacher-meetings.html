@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meeting Management - SmartMeet</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .action-buttons {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            white-space: nowrap;
+        }
+
+        .meeting-id {
+            font-weight: 600;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+    </style>
+    <link rel="icon" type="image/png" href="st-miras-logo.png">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <a href="index.html" class="brand">
+    <img src="st-miras-logo.png" class="brand-logo" alt="St. Mira’s College for Girls logo">
+    <span class="brand-text">SmartMeet<small>St. Mira’s College • Computer Science</small></span>
+</a>
+
+        <a href="teacher-dashboard.html" class="sidebar-link">
+            Dashboard
+        </a>
+
+        <a href="teacher-meetings.html" class="sidebar-link active">
+            Meetings
+        </a>
+
+        <a href="student-management.html" class="sidebar-link">
+            Students
+        </a>
+
+        <a href="attendance.html" class="sidebar-link">
+            Attendance
+        </a>
+
+        <a href="recordings.html" class="sidebar-link">
+            Recordings
+        </a>
+
+        <a href="reports.html" class="sidebar-link">
+            Reports
+        </a>
+
+        <a href="#" class="sidebar-link">
+            Settings
+        </a>
+
+        <a href="login.html" class="sidebar-link">
+            Logout
+        </a>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="dashboard-content">
+
+        <div class="college-banner">
+    <img src="st-miras-logo.png" alt="St. Mira’s College for Girls logo">
+    <div><p class="college-name">St. Mira’s College for Girls, Pune</p><p class="dept">Department of Computer Science • SmartMeet</p><p class="motto">“Kindle the Light” — technology for connected learning</p></div>
+</div>
+
+        <!-- TOP NAVBAR -->
+        <div class="dashboard-navbar d-flex justify-content-between align-items-center">
+
+            <div>
+                <h4 class="mb-0">Meeting Management</h4>
+
+                <small class="text-muted">
+                    Manage your online classes and meetings
+                </small>
+            </div>
+
+            <div>
+
+                <span class="me-3 text-muted">
+                    Welcome, Teacher
+                </span>
+
+                <a
+                    href="profile.html"
+                    class="btn btn-outline-primary btn-sm"
+                >
+                    Profile
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- PAGE CONTENT -->
+        <div class="container-fluid p-4">
+
+            <!-- HEADER -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <div>
+
+                    <h2 class="mb-1">
+                        Meetings
+                    </h2>
+
+                    <p class="text-muted mb-0">
+                        View, manage and start your scheduled meetings.
+                    </p>
+
+                </div>
+
+                <a
+                    href="create-meeting.html"
+                    class="btn btn-primary"
+                >
+                    + Create Meeting
+                </a>
+
+            </div>
+
+
+            <!-- STATS -->
+            <div class="row g-4 mb-4">
+
+                <div class="col-md-4">
+
+                    <div class="dashboard-card">
+
+                        <p class="text-muted mb-1">
+                            Scheduled Meetings
+                        </p>
+
+                        <h2
+                            class="mb-0"
+                            id="scheduledCount"
+                        >
+                            0
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <div class="dashboard-card">
+
+                        <p class="text-muted mb-1">
+                            Completed Meetings
+                        </p>
+
+                        <h2
+                            class="mb-0"
+                            id="completedCount"
+                        >
+                            0
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <div class="dashboard-card">
+
+                        <p class="text-muted mb-1">
+                            Total Meetings
+                        </p>
+
+                        <h2
+                            class="mb-0"
+                            id="totalCount"
+                        >
+                            0
+                        </h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MEETING TABLE -->
+            <div class="dashboard-card">
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+
+                    <div>
+
+                        <h5 class="mb-1">
+                            All Meetings
+                        </h5>
+
+                        <small class="text-muted">
+                            Your scheduled and completed classes
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+
+                            <tr>
+
+                                <th>Meeting ID</th>
+
+                                <th>Subject</th>
+
+                                <th>Date</th>
+
+                                <th>Time</th>
+
+                                <th>Recording</th>
+
+                                <th>Status</th>
+
+                                <th>Action</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="teacherMeetingsBody">
+
+                            <tr>
+
+                                <td
+                                    colspan="7"
+                                    class="empty-message"
+                                >
+                                    Loading meetings...
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- BOOTSTRAP -->
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+<!-- YOUR API FILE -->
+<script src="api.js"></script>
+
+
+<!-- YOUR COMMON SCRIPT -->
+<script src="script.js"></script>
+
+
+<script>
+
+const meetingsBody =
+    document.getElementById("teacherMeetingsBody");
+
+const scheduledCount =
+    document.getElementById("scheduledCount");
+
+const completedCount =
+    document.getElementById("completedCount");
+
+const totalCount =
+    document.getElementById("totalCount");
+
+
+async function loadTeacherMeetings() {
+
+    try {
+
+        console.log("Loading teacher meetings...");
+
+        const response = await apiRequest("/meetings");
+
+        console.log("Meetings response:", response);
+
+
+        /*
+         * Your FastAPI /meetings endpoint may return
+         * either an array directly or an object containing
+         * a meetings array.
+         */
+
+        const meetings =
+            Array.isArray(response)
+                ? response
+                : (
+                    response.meetings ||
+                    response.data ||
+                    []
+                );
+
+
+        totalCount.textContent = meetings.length;
+
+
+        if (meetings.length === 0) {
+
+            scheduledCount.textContent = "0";
+            completedCount.textContent = "0";
+
+            meetingsBody.innerHTML = `
+                <tr>
+                    <td colspan="7" class="empty-message">
+                        No meetings found.
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+
+        let scheduled = 0;
+        let completed = 0;
+
+
+        meetingsBody.innerHTML = "";
+
+
+        meetings.forEach(meeting => {
+
+            const meetingId = meeting.id;
+
+            const title =
+                meeting.title ||
+                "Untitled Meeting";
+
+
+            const description =
+                meeting.description ||
+                "";
+
+
+            let dateText = "—";
+            let timeText = "—";
+
+
+            if (meeting.scheduled_at) {
+
+                const date =
+                    new Date(meeting.scheduled_at);
+
+
+                if (!isNaN(date.getTime())) {
+
+                    dateText =
+                        date.toLocaleDateString(
+                            "en-IN",
+                            {
+                                day: "2-digit",
+                                month: "short",
+                                year: "numeric"
+                            }
+                        );
+
+
+                    timeText =
+                        date.toLocaleTimeString(
+                            "en-IN",
+                            {
+                                hour: "2-digit",
+                                minute: "2-digit"
+                            }
+                        );
+
+                }
+
+            }
+
+
+            const now = new Date();
+
+            const meetingDate =
+                meeting.scheduled_at
+                    ? new Date(meeting.scheduled_at)
+                    : null;
+
+
+            let status = "Scheduled";
+            let statusClass = "bg-primary";
+
+
+            if (
+                meetingDate &&
+                !isNaN(meetingDate.getTime()) &&
+                meetingDate < now
+            ) {
+
+                status = "Completed";
+                statusClass = "bg-success";
+
+                completed++;
+
+            } else {
+
+                scheduled++;
+
+            }
+
+
+            const row = document.createElement("tr");
+
+
+            row.innerHTML = `
+
+                <td>
+
+                    <strong class="meeting-id">
+                        #${meetingId}
+                    </strong>
+
+                </td>
+
+
+                <td>
+
+                    <strong>
+                        ${escapeHtml(title)}
+                    </strong>
+
+                    ${
+                        description
+                            ? `
+                                <br>
+                                <small class="text-muted">
+                                    ${escapeHtml(description)}
+                                </small>
+                              `
+                            : ""
+                    }
+
+                </td>
+
+
+                <td>
+                    ${dateText}
+                </td>
+
+
+                <td>
+                    ${timeText}
+                </td>
+
+
+                <td>
+
+                    <span class="badge bg-secondary">
+                        Check Recordings
+                    </span>
+
+                </td>
+
+
+                <td>
+
+                    <span class="badge ${statusClass}">
+                        ${status}
+                    </span>
+
+                </td>
+
+
+                <td>
+
+                    <div class="action-buttons">
+
+                        <a
+                            href="meeting-room.html?meeting_id=${meetingId}"
+                            class="btn btn-sm btn-success"
+                        >
+                            Join Meeting
+                        </a>
+
+
+                        <a
+                            href="recordings.html?meeting_id=${meetingId}"
+                            class="btn btn-sm btn-outline-secondary"
+                        >
+                            Recordings
+                        </a>
+
+                    </div>
+
+                </td>
+
+            `;
+
+
+            meetingsBody.appendChild(row);
+
+        });
+
+
+        scheduledCount.textContent = scheduled;
+        completedCount.textContent = completed;
+
+
+    } catch (error) {
+
+        console.error(
+            "Failed to load meetings:",
+            error
+        );
+
+
+        meetingsBody.innerHTML = `
+
+            <tr>
+
+                <td
+                    colspan="7"
+                    class="text-center text-danger py-4"
+                >
+
+                    Failed to load meetings.
+
+                    <br>
+
+                    <small>
+                        Check that the backend is running
+                        and you are logged in.
+                    </small>
+
+                </td>
+
+            </tr>
+
+        `;
+
+    }
+
+}
+
+
+/* Prevent HTML injection from meeting title/description */
+function escapeHtml(value) {
+
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+}
+
+
+loadTeacherMeetings();
+
+</script>
+
+</body>
+</html>

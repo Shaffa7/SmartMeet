@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reports - SmartMeet</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="st-miras-logo.png">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <a href="index.html" class="brand">
+    <img src="st-miras-logo.png" class="brand-logo" alt="St. Mira’s College for Girls logo">
+    <span class="brand-text">SmartMeet<small>St. Mira’s College • Computer Science</small></span>
+</a>
+
+        <a href="teacher-dashboard.html" class="sidebar-link">
+            Dashboard
+        </a>
+
+        <a href="teacher-meetings.html" class="sidebar-link">
+            Meetings
+        </a>
+
+        <a href="student-management.html" class="sidebar-link">
+            Students
+        </a>
+
+        <a href="attendance.html" class="sidebar-link">
+            Attendance
+        </a>
+
+        <a href="recordings.html" class="sidebar-link">
+            Recordings
+        </a>
+
+        <a href="reports.html" class="sidebar-link active">
+            Reports
+        </a>
+
+        <a href="#" class="sidebar-link">
+            Settings
+        </a>
+
+        <a href="login.html" class="sidebar-link">
+            Logout
+        </a>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="dashboard-content">
+
+        <div class="college-banner">
+    <img src="st-miras-logo.png" alt="St. Mira’s College for Girls logo">
+    <div><p class="college-name">St. Mira’s College for Girls, Pune</p><p class="dept">Department of Computer Science • SmartMeet</p><p class="motto">“Kindle the Light” — technology for connected learning</p></div>
+</div>
+
+        <!-- TOP NAVBAR -->
+        <div class="dashboard-navbar d-flex justify-content-between align-items-center">
+
+            <div>
+
+                <h4 class="mb-0">
+                    Reports
+                </h4>
+
+                <small class="text-muted">
+                    Generate and view classroom reports
+                </small>
+
+            </div>
+
+            <div>
+
+                <span class="me-3 text-muted">
+                    Welcome, Teacher
+                </span>
+
+                <a
+                    href="profile.html"
+                    class="btn btn-outline-primary btn-sm">
+                    Profile
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- PAGE CONTENT -->
+        <div class="container-fluid p-4">
+
+            <!-- HEADER -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <div>
+
+                    <h2 class="mb-1">
+                        Reports
+                    </h2>
+
+                    <p class="text-muted mb-0">
+                        Analyze meetings and student attendance.
+                    </p>
+
+                </div>
+
+                <button class="btn btn-primary">
+                    Generate Report
+                </button>
+
+            </div>
+
+
+            <!-- SUMMARY CARDS -->
+<div class="row g-4 mb-4"><div class="col-md-3"><div class="dashboard-card"><p class="text-muted mb-1">Total Meetings</p><h2 class="mb-0">—</h2><small class="text-muted">Live database data</small></div></div><div class="col-md-3"><div class="dashboard-card"><p class="text-muted mb-1">Total Students</p><h2 class="mb-0">—</h2><small class="text-muted">Live database data</small></div></div><div class="col-md-3"><div class="dashboard-card"><p class="text-muted mb-1">Average Attendance</p><h2 class="mb-0">—</h2><small class="text-muted">Calculated from records</small></div></div><div class="col-md-3"><div class="dashboard-card"><p class="text-muted mb-1">Recordings</p><h2 class="mb-0">—</h2><small class="text-muted">Saved lecture recordings</small></div></div></div>
+
+<!-- REPORT FILTER -->
+            <div class="dashboard-card mb-4">
+
+                <h5 class="mb-3">
+                    Report Filters
+                </h5>
+
+                <div class="row g-3 align-items-end">
+
+                    <div class="col-md-3">
+
+                        <label class="form-label">
+                            Report Type
+                        </label>
+
+                        <select class="form-select">
+
+                            <option>
+                                Attendance Report
+                            </option>
+
+                            <option>
+                                Meeting Report
+                            </option>
+
+                            <option>
+                                Student Report
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-md-3">
+
+                        <label class="form-label">
+                            From Date
+                        </label>
+
+                        <input
+                            type="date"
+                            class="form-control"
+                            value="2026-08-01">
+
+                    </div>
+
+
+                    <div class="col-md-3">
+
+                        <label class="form-label">
+                            To Date
+                        </label>
+
+                        <input
+                            type="date"
+                            class="form-control"
+                            value="2026-09-03">
+
+                    </div>
+
+
+                    <div class="col-md-3">
+
+                        <button class="btn btn-primary w-100">
+                            Apply Filters
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ATTENDANCE OVERVIEW -->
+<div class="dashboard-card mb-4"><div class="d-flex justify-content-between align-items-center mb-3"><div><h5 class="mb-1">Attendance Overview</h5><small class="text-muted">Real attendance data will be displayed here when available.</small></div><span class="badge bg-primary">Live data</span></div><div class="empty-state"><div class="icon">📊</div><strong>No report records yet</strong><br><span>Generate reports from actual SmartMeet meetings and attendance records. No sample students or percentages are shown.</span></div></div>
+
+<!-- MEETING REPORT -->
+<div class="dashboard-card mb-4"><h5 class="mb-1">Meeting Report</h5><small class="text-muted">Your actual Computer Science meetings will appear here.</small><div class="empty-state"><div class="icon">🗓️</div><strong>No meeting report data yet</strong><br><span>Create and conduct a SmartMeet class to populate this report.</span></div></div>
+
+<!-- REPORT INFORMATION -->
+            <div class="alert alert-info">
+
+                <strong>SmartMeet Reports:</strong>
+
+                Reports will be generated automatically from meeting,
+                attendance and student data. Once the backend is
+                connected, teachers will be able to generate and
+                download actual PDF reports.
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+<script src="api.js"></script>
+<script src="script.js"></script>
+
+
+
+
+</body>
+
+</html>

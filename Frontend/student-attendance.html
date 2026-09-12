@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Attendance - SmartMeet</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="st-miras-logo.png">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <a href="index.html" class="brand">
+    <img src="st-miras-logo.png" class="brand-logo" alt="St. Mira’s College for Girls logo">
+    <span class="brand-text">SmartMeet<small>St. Mira’s College • Computer Science</small></span>
+</a>
+
+        <a href="student-dashboard.html" class="sidebar-link">
+            Dashboard
+        </a>
+
+        <a href="join-meeting.html" class="sidebar-link">
+            Join Meeting
+        </a>
+
+        <a href="student-attendance.html" class="sidebar-link active">
+            My Attendance
+        </a>
+
+        <a href="student-recordings.html" class="sidebar-link">
+            Recordings
+        </a>
+
+        <a href="student-ai-summary.html" class="sidebar-link">
+            AI Summaries
+        </a>
+
+        <a href="profile.html" class="sidebar-link">
+            Profile
+        </a>
+
+        <a href="login.html" class="sidebar-link">
+            Logout
+        </a>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="dashboard-content">
+
+        <div class="college-banner">
+    <img src="st-miras-logo.png" alt="St. Mira’s College for Girls logo">
+    <div><p class="college-name">St. Mira’s College for Girls, Pune</p><p class="dept">Department of Computer Science • SmartMeet</p><p class="motto">“Kindle the Light” — technology for connected learning</p></div>
+</div>
+
+        <!-- TOP NAVBAR -->
+        <div class="dashboard-navbar d-flex justify-content-between align-items-center">
+
+            <div>
+
+                <h4 class="mb-0">
+                    My Attendance
+                </h4>
+
+                <small class="text-muted">
+                    Track your class attendance
+                </small>
+
+            </div>
+
+            <div>
+
+                <span class="me-3 text-muted">
+                    <span id="studentName">Student</span>
+                </span>
+
+                <a
+                    href="profile.html"
+                    class="btn btn-outline-primary btn-sm">
+                    Profile
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- PAGE CONTENT -->
+        <div class="container-fluid p-4">
+
+            <!-- HEADER -->
+            <div class="mb-4">
+
+                <h2 class="mb-1">
+                    Attendance Overview
+                </h2>
+
+                <p class="text-muted mb-0">
+                    View your attendance across all classes.
+                </p>
+
+            </div>
+
+
+            <!-- SUMMARY CARDS -->
+<div class="row g-4 mb-4"><div class="col-md-3"><div class="dashboard-card"><p class="text-muted mb-1">Overall Attendance</p><h2 class="mb-0">—</h2><small class="text-muted">Live attendance data</small></div></div><div class="col-md-3"><div class="dashboard-card"><p class="text-muted mb-1">Classes Attended</p><h2 class="mb-0">—</h2><small class="text-muted">From actual records</small></div></div><div class="col-md-3"><div class="dashboard-card"><p class="text-muted mb-1">Classes Missed</p><h2 class="mb-0">—</h2><small class="text-muted">From actual records</small></div></div><div class="col-md-3"><div class="dashboard-card"><p class="text-muted mb-1">Attendance Required</p><h2 class="mb-0">College policy</h2><small class="text-muted">Refer to college guidelines</small></div></div></div>
+
+<!-- ATTENDANCE STATUS -->
+<div class="dashboard-card mb-4"><div class="empty-state"><div class="icon">📊</div><h5>Attendance status</h5><p class="mb-0">Your live attendance percentage will appear here after SmartMeet attendance records are available.</p></div></div>
+
+<!-- SUBJECT-WISE ATTENDANCE -->
+<div class="dashboard-card mb-4"><h5 class="mb-1">Subject-wise Attendance</h5><small class="text-muted">Computer Science class attendance from the database.</small><div class="empty-state"><div class="icon">📚</div><strong>No subject records yet</strong><br><span>Join classes to build your attendance history.</span></div></div>
+
+<!-- ATTENDANCE HISTORY -->
+<div class="dashboard-card mb-4"><h5 class="mb-1">Attendance History</h5><small class="text-muted">Your actual SmartMeet attendance sessions.</small><div class="empty-state"><div class="icon">🗓️</div><strong>No attendance records yet</strong><br><span>Your real join and leave sessions will appear here.</span></div></div>
+
+<!-- ATTENDANCE INFORMATION -->
+            <div class="alert alert-info mt-4">
+
+                <strong>How SmartMeet calculates attendance:</strong>
+
+                Your attendance is automatically recorded when you
+                enter the live classroom. The system uses your login
+                time, logout time and total meeting duration to
+                calculate your attendance percentage.
+
+            </div>
+
+
+            <!-- WARNING -->
+            <div class="alert alert-warning">
+
+                <strong>Attendance Reminder:</strong>
+
+                Maintaining at least 75% attendance is recommended.
+                Regularly attend your scheduled classes to maintain
+                good attendance.
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+<script src="api.js"></script>
+<script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Summaries - SmartMeet</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="st-miras-logo.png">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <a href="index.html" class="brand">
+    <img src="st-miras-logo.png" class="brand-logo" alt="St. Mira’s College for Girls logo">
+    <span class="brand-text">SmartMeet<small>St. Mira’s College • Computer Science</small></span>
+</a>
+
+        <a href="student-dashboard.html" class="sidebar-link">
+            Dashboard
+        </a>
+
+        <a href="join-meeting.html" class="sidebar-link">
+            Join Meeting
+        </a>
+
+        <a href="student-attendance.html" class="sidebar-link">
+            My Attendance
+        </a>
+
+        <a href="student-recordings.html" class="sidebar-link">
+            Recordings
+        </a>
+
+        <a href="student-ai-summary.html" class="sidebar-link active">
+            AI Summaries
+        </a>
+
+        <a href="profile.html" class="sidebar-link">
+            Profile
+        </a>
+
+        <a href="login.html" class="sidebar-link">
+            Logout
+        </a>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="dashboard-content">
+
+        <div class="college-banner">
+    <img src="st-miras-logo.png" alt="St. Mira’s College for Girls logo">
+    <div><p class="college-name">St. Mira’s College for Girls, Pune</p><p class="dept">Department of Computer Science • SmartMeet</p><p class="motto">“Kindle the Light” — technology for connected learning</p></div>
+</div>
+
+        <!-- TOP NAVBAR -->
+        <div class="dashboard-navbar d-flex justify-content-between align-items-center">
+
+            <div>
+
+                <h4 class="mb-0">
+                    AI Summaries
+                </h4>
+
+                <small class="text-muted">
+                    Smart revision from your lectures
+                </small>
+
+            </div>
+
+            <div>
+
+                <span class="me-3 text-muted">
+                    —
+                </span>
+
+                <a
+                    href="profile.html"
+                    class="btn btn-outline-primary btn-sm">
+                    Profile
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- PAGE CONTENT -->
+        <div class="container-fluid p-4">
+
+            <!-- HEADER -->
+            <div class="mb-4">
+
+                <h2 class="mb-1">
+                    AI Lecture Summaries
+                </h2>
+
+                <p class="text-muted mb-0">
+                    Quickly revise your recorded lectures using AI-generated notes.
+                </p>
+
+            </div>
+
+
+            <!-- SUMMARY STATISTICS -->
+            <div class="row g-4 mb-4">
+
+                <div class="col-md-4">
+
+                    <div class="dashboard-card">
+
+                        <p class="text-muted mb-1">
+                            Available Summaries
+                        </p>
+
+                        <h2 class="mb-0">
+                            18
+                        </h2>
+
+                        <small class="text-muted">
+                            From recorded lectures
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <div class="dashboard-card">
+
+                        <p class="text-muted mb-1">
+                            Summaries Read
+                        </p>
+
+                        <h2 class="mb-0">
+                            12
+                        </h2>
+
+                        <small class="text-success">
+                            67% completed
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-4">
+
+                    <div class="dashboard-card">
+
+                        <p class="text-muted mb-1">
+                            Topics Reviewed
+                        </p>
+
+                        <h2 class="mb-0">
+                            54
+                        </h2>
+
+                        <small class="text-muted">
+                            Across all subjects
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SEARCH & FILTER -->
+            <div class="dashboard-card mb-4">
+
+                <div class="row g-3 align-items-end">
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Search Summary
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            placeholder="Search by subject or topic">
+
+                    </div>
+
+
+                    <div class="col-md-3">
+
+                        <label class="form-label">
+                            Subject
+                        </label>
+
+                        <select class="form-select">
+
+                            <option selected>
+                                All Subjects
+                            </option>
+
+                            <option>
+                                Computer Science Lecture
+                            </option>
+
+                            <option>
+                                Computer Science Lecture
+                            </option>
+
+                            <option>
+                                Computer Science Lecture
+                            </option>
+
+                            <option>
+                                Operating Systems
+                            </option>
+
+                            <option>
+                                Computer Networks
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-md-3">
+
+                        <button class="btn btn-primary w-100">
+                            Search
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SELECTED SUMMARY -->
+<div class="dashboard-card mb-4"><div class="empty-state"><div class="icon">🤖</div><h5>AI Lecture Summary</h5><p>No sample lecture is displayed. Select a real Computer Science lecture after it has been processed to view its AI-generated summary, key topics and revision notes.</p><a href="student-recordings.html" class="btn btn-outline-primary">View Recordings</a></div></div>
+
+<!-- OTHER SUMMARIES -->
+<div class="dashboard-card mb-4"><h5 class="mb-1">Lecture Summaries</h5><small class="text-muted">Generated summaries from your real SmartMeet lectures.</small><div class="empty-state"><div class="icon">📚</div><strong>No AI summaries yet</strong><br><span>Processed lecture summaries will appear here.</span></div></div>
+
+<!-- AI INFORMATION -->
+            <div class="alert alert-info mt-4">
+
+                <strong>SmartMeet AI:</strong>
+
+                AI summaries are generated from recorded lecture
+                content. The backend AI service will automatically
+                extract important topics, concepts and revision points
+                from each lecture.
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+<script src="api.js"></script>
+<script src="script.js"></script>
+
+</body>
+
+</html>

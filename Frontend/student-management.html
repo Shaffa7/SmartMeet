@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Management - SmartMeet</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- SmartMeet CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="st-miras-logo.png">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+
+            <a href="index.html" class="brand">
+    <img src="st-miras-logo.png" class="brand-logo" alt="St. Mira’s College for Girls logo">
+    <span class="brand-text">SmartMeet<small>St. Mira’s College • Computer Science</small></span>
+</a>
+
+            <a href="admin-dashboard.html" class="sidebar-link">
+                Dashboard
+            </a>
+
+            <a href="teacher-management.html" class="sidebar-link">
+                Teachers
+            </a>
+
+            <a href="student-management.html" class="sidebar-link">
+                Students
+            </a>
+
+            <a href="attendance.html" class="sidebar-link">
+                Attendance
+            </a>
+
+            <a href="recordings.html" class="sidebar-link">
+                Recordings
+            </a>
+
+            <a href="reports.html" class="sidebar-link">
+                Reports
+            </a>
+
+            <a href="#" class="sidebar-link">
+                Settings
+            </a>
+
+            <a href="login.html" class="sidebar-link">
+                Logout
+            </a>
+
+        </div>
+
+
+        <!-- Main Content -->
+        <div class="dashboard-content">
+
+        <div class="college-banner">
+    <img src="st-miras-logo.png" alt="St. Mira’s College for Girls logo">
+    <div><p class="college-name">St. Mira’s College for Girls, Pune</p><p class="dept">Department of Computer Science • SmartMeet</p><p class="motto">“Kindle the Light” — technology for connected learning</p></div>
+</div>
+
+            <!-- Top Navbar -->
+            <div class="dashboard-navbar d-flex justify-content-between align-items-center">
+
+                <div>
+                    <h4 class="mb-0">Student Management</h4>
+
+                    <small class="text-muted">
+                        Manage SmartMeet students
+                    </small>
+                </div>
+
+                <div>
+                    <span class="text-muted">
+                        Admin
+                    </span>
+                </div>
+
+            </div>
+
+
+            <!-- Page Content -->
+            <div class="container-fluid p-4">
+
+                <!-- Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+
+                    <div>
+                        <h3>Students</h3>
+
+                        <p class="text-muted mb-0">
+                            View and manage all students
+                        </p>
+                    </div>
+
+                    <button
+                        class="btn btn-primary"
+                        id="addStudentButton">
+
+                        + Add Student
+
+                    </button>
+
+                </div>
+
+
+                <!-- Add Student Form -->
+                <div
+                    id="addStudentForm"
+                    class="card mt-4 p-4"
+                    style="display: none;">
+
+                    <h5 class="mb-3">
+                        Add New Student
+                    </h5>
+
+                    <form id="studentForm">
+
+                        <div class="row">
+
+                            <!-- Student Name -->
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+                                    Student Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="studentName"
+                                    class="form-control"
+                                    placeholder="Enter student name">
+
+                            </div>
+
+
+                            <!-- Email -->
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+                                    Email
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="studentEmail"
+                                    class="form-control"
+                                    placeholder="Enter email">
+
+                            </div>
+
+
+                            <!-- Course -->
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+                                    Course
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="studentCourse"
+                                    class="form-control"
+                                    placeholder="Enter course">
+
+                            </div>
+
+
+                            <!-- Year -->
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+                                    Year
+                                </label>
+
+                                <select
+                                    id="studentYear"
+                                    class="form-select">
+
+                                    <option value="">
+                                        Select Year
+                                    </option>
+
+                                    <option value="1st Year">
+                                        1st Year
+                                    </option>
+
+                                    <option value="2nd Year">
+                                        2nd Year
+                                    </option>
+
+                                    <option value="3rd Year">
+                                        3rd Year
+                                    </option>
+
+                                    <option value="4th Year">
+                                        4th Year
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- Status -->
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+                                    Status
+                                </label>
+
+                                <select
+                                    id="studentStatus"
+                                    class="form-select">
+
+                                    <option value="Active">
+                                        Active
+                                    </option>
+
+                                    <option value="Inactive">
+                                        Inactive
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Buttons -->
+                        <button
+                            type="submit"
+                            class="btn btn-success">
+
+                            Add Student
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn btn-secondary"
+                            id="cancelStudentButton">
+
+                            Cancel
+
+                        </button>
+
+
+                        <p
+                            id="studentMessage"
+                            class="mt-3">
+                        </p>
+
+                    </form>
+
+                </div>
+
+
+                <!-- Search -->
+                <div class="card p-3 mb-4">
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+
+                            <input
+                                type="text"
+                                id="studentSearch"
+                                class="form-control"
+                                placeholder="Search students...">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Student Table -->
+                <div class="card p-4">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>ID</th>
+
+                                    <th>Name</th>
+
+                                    <th>Email</th>
+
+                                    <th>Course</th>
+
+                                    <th>Year</th>
+
+                                    <th>Status</th>
+
+                                    <th>Actions</th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="studentTableBody">
+<tr><td colspan="7" class="text-center"><div class="empty-state"><div class="icon">👥</div><strong>No records yet</strong><br><span>No student records are available yet. Registered students will appear here.</span></div></td></tr></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SmartMeet JavaScript -->
+    <script src="script.js"></script>
+
+    <!-- Bootstrap JavaScript -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+<script src="api.js"></script>
+<script src="script.js"></script>
+</body>
+
+</html>

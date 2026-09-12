@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Attendance - SmartMeet</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="st-miras-logo.png">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <a href="index.html" class="brand">
+    <img src="st-miras-logo.png" class="brand-logo" alt="St. Mira’s College for Girls logo">
+    <span class="brand-text">SmartMeet<small>St. Mira’s College • Computer Science</small></span>
+</a>
+
+        <a href="teacher-dashboard.html" class="sidebar-link">
+            Dashboard
+        </a>
+
+        <a href="teacher-meetings.html" class="sidebar-link">
+            Meetings
+        </a>
+
+        <a href="student-management.html" class="sidebar-link">
+            Students
+        </a>
+
+        <a href="attendance.html" class="sidebar-link active">
+            Attendance
+        </a>
+
+        <a href="recordings.html" class="sidebar-link">
+            Recordings
+        </a>
+
+        <a href="reports.html" class="sidebar-link">
+            Reports
+        </a>
+
+        <a href="#" class="sidebar-link">
+            Settings
+        </a>
+
+        <a href="login.html" class="sidebar-link">
+            Logout
+        </a>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="dashboard-content">
+
+        <div class="college-banner">
+    <img src="st-miras-logo.png" alt="St. Mira’s College for Girls logo">
+    <div><p class="college-name">St. Mira’s College for Girls, Pune</p><p class="dept">Department of Computer Science • SmartMeet</p><p class="motto">“Kindle the Light” — technology for connected learning</p></div>
+</div>
+
+        <!-- TOP NAVBAR -->
+        <div class="dashboard-navbar d-flex justify-content-between align-items-center">
+
+            <div>
+                <h4 class="mb-0">Attendance</h4>
+
+                <small class="text-muted">
+                    Track and manage student attendance
+                </small>
+            </div>
+
+            <div>
+
+                <span class="me-3 text-muted">
+                    Welcome, Teacher
+                </span>
+
+                <a href="profile.html" class="btn btn-outline-primary btn-sm">
+                    Profile
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- PAGE CONTENT -->
+        <div class="container-fluid p-4">
+
+            <!-- HEADER -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <div>
+                    <h2 class="mb-1">
+                        Attendance Management
+                    </h2>
+
+                    <p class="text-muted mb-0">
+                        Monitor student attendance for your meetings.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- SUMMARY CARDS -->
+            <div class="row g-4 mb-4">
+
+                <div class="col-md-3">
+
+                    <div class="dashboard-card">
+
+                        <p class="text-muted mb-1">
+                            Total Students
+                        </p>
+
+                        <h2 class="mb-0">—</h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-3">
+
+                    <div class="dashboard-card">
+
+                        <p class="text-muted mb-1">
+                            Present Today
+                        </p>
+
+                        <h2 class="mb-0">
+                            39
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-3">
+
+                    <div class="dashboard-card">
+
+                        <p class="text-muted mb-1">
+                            Absent Today
+                        </p>
+
+                        <h2 class="mb-0">
+                            6
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-3">
+
+                    <div class="dashboard-card">
+
+                        <p class="text-muted mb-1">
+                            Average Attendance
+                        </p>
+
+                        <h2 class="mb-0">—</h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MEETING SELECTION -->
+            <div class="dashboard-card mb-4">
+
+                <div class="row align-items-end g-3">
+
+                    <div class="col-md-5">
+
+                        <label class="form-label">
+                            Select Meeting
+                        </label>
+
+                        <select id="attendanceMeetingSelect" class="form-select">
+
+                            <option value="">Select a meeting</option>
+
+                            <option>
+                                Operating Systems - 01 Sep 2026
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-md-3">
+
+                        <label class="form-label">
+                            Date
+                        </label>
+
+                        <input
+                            type="date"
+                            class="form-control"
+                            value="2026-09-03">
+
+                    </div>
+
+
+                    <div class="col-md-2">
+
+                        <button class="btn btn-primary w-100">
+                            View Attendance
+                        </button>
+
+                    </div>
+
+
+                    <div class="col-md-2">
+
+                        <button class="btn btn-outline-success w-100">
+                            Export
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ATTENDANCE TABLE -->
+<div class="dashboard-card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div><h5 class="mb-1">Live Attendance</h5><small class="text-muted">Attendance from the selected SmartMeet class.</small></div>
+        <span class="badge bg-primary">Computer Science</span>
+    </div>
+    <div class="table-responsive"><table class="table table-hover align-middle mb-0">
+        <thead class="table-light"><tr><th>Student ID</th><th>Student Name</th><th>Join Time</th><th>Leave Time</th><th>Duration</th><th>Status</th></tr></thead>
+        <tbody id="attendanceBody"><tr><td colspan="6"><div class="empty-state"><div class="icon">📊</div><strong>Select a meeting to view attendance</strong><br><span>No sample student records are used. Live records will be shown from the database.</span></div></td></tr></tbody>
+    </table></div>
+</div>
+
+<!-- ATTENDANCE NOTE -->
+            <div class="alert alert-info mt-4">
+
+                <strong>How attendance works:</strong>
+
+                Attendance is calculated using the student's
+                login time, logout time and total meeting duration.
+                The backend will automatically calculate the
+                attendance percentage when integrated.
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+<script src="api.js"></script>
+<script src="script.js"></script>
+
+</body>
+
+</html>

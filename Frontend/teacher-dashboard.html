@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Teacher Dashboard | SmartMeet</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- SmartMeet CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="st-miras-logo.png">
+</head>
+
+
+<body>
+<div class="college-banner">
+    <img src="st-miras-logo.png" alt="St. Mira’s College for Girls logo">
+    <div><p class="college-name">St. Mira’s College for Girls, Pune</p><p class="dept">Department of Computer Science • SmartMeet</p><p class="motto">“Kindle the Light” — technology for connected learning</p></div>
+</div>
+
+<div class="dashboard">
+
+    <!-- =====================================================
+         SIDEBAR
+         ===================================================== -->
+
+    <aside class="sidebar">
+
+        <a href="index.html" class="brand">
+    <img src="st-miras-logo.png" class="brand-logo" alt="St. Mira’s College for Girls logo">
+    <span class="brand-text">SmartMeet<small>St. Mira’s College • Computer Science</small></span>
+</a>
+
+
+        <a href="teacher-dashboard.html"
+           class="sidebar-link bg-secondary text-white">
+
+            🏠 Dashboard
+
+        </a>
+
+
+        <a href="create-meeting.html" class="sidebar-link">
+
+            📅 Meetings
+
+        </a>
+
+
+        <a href="student-management.html" class="sidebar-link">
+
+            👥 Students
+
+        </a>
+
+
+        <a href="attendance.html" class="sidebar-link">
+
+            📊 Attendance
+
+        </a>
+
+
+        <a href="recordings.html" class="sidebar-link">
+
+            🎥 Recordings
+
+        </a>
+
+
+        <a href="reports.html" class="sidebar-link">
+
+            📄 Reports
+
+        </a>
+
+
+        <a href="profile.html" class="sidebar-link">
+
+            ⚙ Settings
+
+        </a>
+
+
+        <div class="mt-4">
+
+            <a href="#"
+               id="logoutBtn"
+               class="sidebar-link">
+
+                🚪 Logout
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+         ===================================================== -->
+
+    <main class="dashboard-content">
+
+
+        <!-- =================================================
+             TOP NAVBAR
+             ================================================= -->
+
+        <div class="dashboard-navbar
+                    d-flex
+                    justify-content-between
+                    align-items-center">
+
+
+            <div>
+
+                <h5 class="mb-0">
+
+                    Teacher Dashboard
+
+                </h5>
+
+
+                <small class="text-muted">
+
+                    Welcome back,
+                    <span id="teacherNameTop">
+                        Teacher
+                    </span>
+
+                </small>
+
+            </div>
+
+
+            <div>
+
+                👤
+                <span id="teacherNameNavbar">
+                    Teacher
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             PAGE CONTENT
+             ================================================= -->
+
+        <div class="container-fluid p-4">
+
+
+            <!-- Page Heading -->
+
+            <div class="d-flex
+                        justify-content-between
+                        align-items-center
+                        mb-4">
+
+
+                <div>
+
+                    <h2>
+
+                        Dashboard
+
+                    </h2>
+
+
+                    <p class="text-muted mb-0">
+
+                        Manage your online classes and students.
+
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="create-meeting.html"
+                    class="btn btn-primary">
+
+                    + Create Meeting
+
+                </a>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 STATISTICS
+                 ================================================= -->
+
+            <div class="row g-4 mb-4">
+
+
+                <!-- Total Meetings -->
+
+                <div class="col-md-6 col-lg-3">
+
+                    <div class="dashboard-card">
+
+                        <p class="text-muted mb-1">
+
+                            Total Meetings
+
+                        </p>
+
+
+                        <h3 id="totalMeetings">
+
+                            0
+
+                        </h3>
+
+
+                        <small class="text-success">
+
+                            Your meetings
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Total Students -->
+
+                <div class="col-md-6 col-lg-3">
+
+                    <div class="dashboard-card">
+
+                        <p class="text-muted mb-1">
+
+                            Total Students
+
+                        </p>
+
+
+                        <h3 id="totalStudents">
+
+                            -
+
+                        </h3>
+
+
+                        <small class="text-muted">
+
+                            Registered students
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Attendance -->
+
+                <div class="col-md-6 col-lg-3">
+
+                    <div class="dashboard-card">
+
+                        <p class="text-muted mb-1">
+
+                            Avg. Attendance
+
+                        </p>
+
+
+                        <h3 id="averageAttendance">
+
+                            -
+
+                        </h3>
+
+
+                        <small class="text-muted">
+
+                            Attendance overview
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Recordings -->
+
+                <div class="col-md-6 col-lg-3">
+
+                    <div class="dashboard-card">
+
+                        <p class="text-muted mb-1">
+
+                            Recordings
+
+                        </p>
+
+
+                        <h3 id="totalRecordings">
+
+                            -
+
+                        </h3>
+
+
+                        <small class="text-muted">
+
+                            Saved lectures
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 UPCOMING MEETINGS
+                 ================================================= -->
+
+            <div class="dashboard-card mb-4">
+
+
+                <div class="d-flex
+                            justify-content-between
+                            align-items-center
+                            mb-3">
+
+
+                    <div>
+
+                        <h5 class="mb-0">
+
+                            Your Meetings
+
+                        </h5>
+
+
+                        <small class="text-muted">
+
+                            Your scheduled and created classes
+
+                        </small>
+
+                    </div>
+
+
+                    <a
+                        href="create-meeting.html"
+                        class="btn btn-sm btn-outline-primary">
+
+                        + New Meeting
+
+                    </a>
+
+                </div>
+
+
+
+                <div class="table-responsive">
+
+
+                    <table class="table
+                                  table-hover
+                                  align-middle">
+
+
+                        <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+
+                                <th>Meeting</th>
+
+                                <th>Date</th>
+
+                                <th>Time</th>
+
+                                <th>Status</th>
+
+                                <th>Action</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="teacherMeetingsBody">
+
+
+                            <tr>
+
+                                <td
+                                    colspan="6"
+                                    class="text-center text-muted">
+
+                                    Loading meetings...
+
+                                </td>
+
+                            </tr>
+
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 QUICK ACTIONS
+                 ================================================= -->
+
+            <div class="row g-4 mb-4">
+
+
+                <!-- Attendance -->
+
+                <div class="col-md-4">
+
+                    <div class="dashboard-card">
+
+
+                        <h5>
+
+                            📊 Attendance
+
+                        </h5>
+
+
+                        <p class="text-muted">
+
+                            Check student attendance records.
+
+                        </p>
+
+
+                        <a
+                            href="attendance.html"
+                            class="btn btn-outline-primary">
+
+                            View Attendance
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Recordings -->
+
+                <div class="col-md-4">
+
+                    <div class="dashboard-card">
+
+
+                        <h5>
+
+                            🎥 Recordings
+
+                        </h5>
+
+
+                        <p class="text-muted">
+
+                            View and manage lecture recordings.
+
+                        </p>
+
+
+                        <a
+                            href="recordings.html"
+                            class="btn btn-outline-primary">
+
+                            View Recordings
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Reports -->
+
+                <div class="col-md-4">
+
+                    <div class="dashboard-card">
+
+
+                        <h5>
+
+                            📄 Reports
+
+                        </h5>
+
+
+                        <p class="text-muted">
+
+                            Generate attendance and class reports.
+
+                        </p>
+
+
+                        <a
+                            href="reports.html"
+                            class="btn btn-outline-primary">
+
+                            View Reports
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 RECENT ACTIVITY
+                 ================================================= -->
+
+            <div class="dashboard-card">
+
+
+                <h5 class="mb-3">
+
+                    Recent Activity
+
+                </h5>
+
+
+                <div class="list-group">
+
+
+                    <div class="list-group-item">
+
+                        <strong>
+                            SmartMeet
+                        </strong>
+
+                        dashboard connected successfully.
+
+                        <small class="text-muted d-block">
+
+                            Now
+
+                        </small>
+
+                    </div>
+
+
+                    <div class="list-group-item">
+
+                        Meeting data is loaded from the backend.
+
+                        <small class="text-muted d-block">
+
+                            Live
+
+                        </small>
+
+                    </div>
+
+
+                    <div class="list-group-item">
+
+                        Recording and attendance APIs are available.
+
+                        <small class="text-muted d-block">
+
+                            SmartMeet
+
+                        </small>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+</div>
+
+
+
+<!-- =========================================================
+     BOOTSTRAP
+     ========================================================= -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+<!-- SmartMeet API -->
+
+<script src="api.js"></script>
+
+
+
+<!-- =========================================================
+     TEACHER DASHBOARD JAVASCRIPT
+     ========================================================= -->
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    async function () {
+
+
+        // =====================================================
+        // CHECK LOGIN
+        // =====================================================
+
+        const token =
+            localStorage.getItem("access_token");
+
+
+        if (!token) {
+
+            window.location.href =
+                "login.html";
+
+            return;
+
+        }
+
+
+
+        // =====================================================
+        // LOAD CURRENT TEACHER
+        // =====================================================
+
+        try {
+
+
+            const user =
+                await apiRequest("/auth/me");
+
+
+            console.log(
+                "Current teacher:",
+                user
+            );
+
+
+            const teacherName =
+                user.name ||
+                user.username ||
+                "Teacher";
+
+
+            document.getElementById(
+                "teacherNameTop"
+            ).textContent =
+                teacherName;
+
+
+            document.getElementById(
+                "teacherNameNavbar"
+            ).textContent =
+                teacherName;
+
+
+
+        } catch (error) {
+
+
+            console.error(
+                "Teacher loading error:",
+                error
+            );
+
+
+            localStorage.removeItem(
+                "access_token"
+            );
+
+
+            window.location.href =
+                "login.html";
+
+
+            return;
+
+        }
+
+
+
+        // =====================================================
+        // LOAD REAL MEETINGS
+        // =====================================================
+
+        try {
+
+
+            const response =
+                await apiRequest("/meetings");
+
+
+            console.log(
+                "Teacher meetings:",
+                response
+            );
+
+
+            let meetings =
+                response;
+
+
+            // Handle different backend response formats
+
+            if (!Array.isArray(meetings)) {
+
+                meetings =
+                    response.meetings ||
+                    response.data ||
+                    [];
+
+            }
+
+
+
+            // =================================================
+            // UPDATE TOTAL MEETINGS
+            // =================================================
+
+            document.getElementById(
+                "totalMeetings"
+            ).textContent =
+                meetings.length;
+
+
+
+            // =================================================
+            // TABLE
+            // =================================================
+
+            const tbody =
+                document.getElementById(
+                    "teacherMeetingsBody"
+                );
+
+
+            tbody.innerHTML = "";
+
+
+
+            if (meetings.length === 0) {
+
+
+                tbody.innerHTML = `
+
+                    <tr>
+
+                        <td
+                            colspan="6"
+                            class="text-center text-muted">
+
+                            No meetings found.
+
+                        </td>
+
+                    </tr>
+
+                `;
+
+
+                return;
+
+            }
+
+
+
+            // =================================================
+            // CREATE MEETING ROWS
+            // =================================================
+
+            meetings.forEach(
+                function (meeting) {
+
+
+                    const meetingId =
+                        meeting.id;
+
+
+                    let date = "-";
+
+                    let time = "-";
+
+
+                    // -----------------------------------------
+                    // Scheduled Date/Time
+                    // -----------------------------------------
+
+                    if (
+                        meeting.scheduled_at
+                    ) {
+
+
+                        const dateObj =
+                            new Date(
+                                meeting.scheduled_at
+                            );
+
+
+                        date =
+                            dateObj.toLocaleDateString(
+                                "en-IN",
+                                {
+                                    day: "2-digit",
+                                    month: "short",
+                                    year: "numeric"
+                                }
+                            );
+
+
+                        time =
+                            dateObj.toLocaleTimeString(
+                                "en-IN",
+                                {
+                                    hour: "2-digit",
+                                    minute: "2-digit"
+                                }
+                            );
+
+                    }
+
+
+
+                    // =================================================
+                    // CREATE ROW
+                    // =================================================
+
+                    const row =
+                        document.createElement("tr");
+
+
+                    row.innerHTML = `
+
+                        <td>
+
+                            <strong>
+                                ${meetingId}
+                            </strong>
+
+                        </td>
+
+
+                        <td>
+
+                            <strong>
+
+                                ${
+                                    meeting.title ||
+                                    "Untitled Meeting"
+                                }
+
+                            </strong>
+
+
+                            <br>
+
+
+                            <small
+                                class="text-muted">
+
+                                ${
+                                    meeting.description ||
+                                    ""
+                                }
+
+                            </small>
+
+                        </td>
+
+
+                        <td>
+
+                            ${date}
+
+                        </td>
+
+
+                        <td>
+
+                            ${time}
+
+                        </td>
+
+
+                        <td>
+
+                            <span
+                                class="badge bg-success">
+
+                                Available
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <a
+                                href="meeting-room.html?meeting_id=${meetingId}"
+                                class="btn btn-sm btn-success">
+
+                                Start
+
+                            </a>
+
+
+                            <a
+                                href="recordings.html?meeting_id=${meetingId}"
+                                class="btn btn-sm btn-outline-secondary">
+
+                                Recordings
+
+                            </a>
+
+                        </td>
+
+                    `;
+
+
+                    tbody.appendChild(
+                        row
+                    );
+
+                }
+
+            );
+
+
+        } catch (error) {
+
+
+            console.error(
+                "Meeting loading error:",
+                error
+            );
+
+
+            document.getElementById(
+                "teacherMeetingsBody"
+            ).innerHTML = `
+
+                <tr>
+
+                    <td
+                        colspan="6"
+                        class="text-center text-danger">
+
+                        Could not load meetings.
+
+                    </td>
+
+                </tr>
+
+            `;
+
+        }
+
+
+
+        // =====================================================
+        // LOGOUT
+        // =====================================================
+
+        const logoutBtn =
+            document.getElementById(
+                "logoutBtn"
+            );
+
+
+        logoutBtn.addEventListener(
+            "click",
+            function (event) {
+
+
+                event.preventDefault();
+
+
+                // Remove JWT
+
+                localStorage.removeItem(
+                    "access_token"
+                );
+
+
+                // Remove attendance IDs
+
+                Object.keys(localStorage)
+                    .forEach(
+                        function (key) {
+
+
+                            if (
+                                key.startsWith(
+                                    "attendance_"
+                                )
+                            ) {
+
+                                localStorage.removeItem(
+                                    key
+                                );
+
+                            }
+
+                        }
+                    );
+
+
+                // Go to login
+
+                window.location.href =
+                    "login.html";
+
+            }
+        );
+
+    }
+
+);
+
+</script>
+<script>
+async function checkTeacherAccess() {
+    const token = localStorage.getItem("access_token");
+
+    if (!token) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    try {
+        const response = await fetch("http://127.0.0.1:8000/auth/me", {
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        });
+
+        if (!response.ok) {
+            localStorage.removeItem("access_token");
+            window.location.href = "login.html";
+            return;
+        }
+
+        const user = await response.json();
+
+        if (user.role.toLowerCase() !== "teacher" &&
+            user.role.toLowerCase() !== "admin") {
+            window.location.href = "student-dashboard.html";
+        }
+
+    } catch (error) {
+        console.error(error);
+        window.location.href = "login.html";
+    }
+}
+
+checkTeacherAccess();
+</script>
+<script>
+    function logout() {
+    localStorage.removeItem("access_token");
+
+    Object.keys(localStorage).forEach(key => {
+        if (key.startsWith("attendance_")) {
+            localStorage.removeItem(key);
+        }
+    });
+
+    window.location.href = "login.html";
+}
+</script>
+</body>
+
+</html>
